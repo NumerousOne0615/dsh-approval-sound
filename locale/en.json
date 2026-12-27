@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Approval prompt sound",
-    "description": "Plays a short two-note chime whenever the agent asks for your approval to run a tool. Each new approval request chimes once; user questions stay silent, and no audio files are used. After a page reload, click or type once so the browser can play audio. Turn the plugin off on the Plugins page to mute it."
+    "title": "Interaction prompt sound",
+    "description": "Plays a short two-note chime whenever DeepSeek Harness asks you to approve, choose, or answer. Each new pending interaction, including tool approvals and user questions, chimes once; no audio files are used. After a page reload, click or type once so the browser can play audio. Turn the plugin off on the Plugins page to mute it."
   }
 }

@@ -1,18 +1,18 @@
 # dsh-approval-sound
 
-A DSH plugin that plays a short two-note chime whenever DeepSeek Harness asks for your approval to run a tool.
+A DSH plugin that plays a short two-note chime whenever DeepSeek Harness asks you to approve, choose, or answer.
 
-一个 DSH 插件：智能体请求工具审批时播放两声短促提示音。
+一个 DSH 插件：智能体需要你审批、选择选项或回答问题时播放两声短促提示音。
 
 Repository: <https://github.com/NumerousOne0615/dsh-approval-sound>
 
 ## Behavior
 
-- Plays a chime for each new tool-approval request. User questions (`ask_user_question`) stay silent.
-- The same pending approval does not chime again.
+- Plays a chime when a new pending interaction appears: tool approvals, user questions, and other interactions that need your answer.
+- The same pending interaction does not chime again.
 - Audio is synthesized with Web Audio; no audio files and no network requests are used.
 - After a page reload, click or type once so the browser allows audio playback.
-- Approval interface, session content, and tool execution are untouched.
+- Interaction UI, session content, and tool execution are untouched.
 
 ## Install
 
@@ -49,17 +49,21 @@ dsh plugin --profile web add github:NumerousOne0615/dsh-approval-sound
 
 ## Disable or uninstall
 
-Turn the **Approval prompt sound** (**权限审批提示音**) plugin off in **Plugins**, or remove the package from your profile.
+Turn the **Interaction prompt sound** (**交互提示音**) plugin off in **Plugins**, or remove the package from your profile.
 
 ## Known limitations
 
-- DSH exposes only each session's highest-precedence pending interaction. An approval hidden by a question chimes when it becomes visible.
-- After reconnecting, DSH may re-present a still-pending approval as a new request; it can chime again.
+- DSH exposes only each session's highest-precedence pending interaction. A hidden interaction chimes when it becomes visible.
+- After reconnecting, DSH may re-present a still-pending interaction as a new request; it can chime again.
 - The browser may block audio until the page has received a click or keypress since it loaded.
 
 ## Development
 
-The host half is an empty loader seat (`index.js`). The browser half (`client.js`) watches `ctx.uiSession.pendingInteractions` and plays a 880 Hz / 1318.51 Hz Web Audio chime for newly pending approvals. It uses no dependencies and no build step.
+The host half is an empty loader seat (`index.js`). The browser half (`client.js`) watches `ctx.uiSession.pendingInteractions` and plays an 880 Hz / 1318.51 Hz Web Audio chime for any newly pending interaction. It uses no dependencies and no build step.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

@@ -55,11 +55,12 @@ window.__ModuleLoader__.load({
         const pending = ctx.uiSession.pendingInteractions;
         const seen = new Set();
 
-        function approvalIds(snapshot) {
+        // Every pending interaction awaits the user: approvals, questions, plan reviews, and later kinds.
+        function pendingIds(snapshot) {
           const ids = new Set();
           snapshot.forEach((item, sessionId) => {
-            if (item !== null && typeof item === 'object' && item.kind === 'approval') {
-              ids.add(String(sessionId) + ':' + String(item.key));
+            if (item !== null && typeof item === 'object') {
+              ids.add(String(sessionId) + ':' + String(item.kind) + ':' + String(item.key));
             }
           });
           return ids;
@@ -76,10 +77,10 @@ window.__ModuleLoader__.load({
           }
         }
 
-        remember(approvalIds(pending.getSnapshot()));
+        remember(pendingIds(pending.getSnapshot()));
 
         const unsubscribe = pending.subscribe(() => {
-          const current = approvalIds(pending.getSnapshot());
+          const current = pendingIds(pending.getSnapshot());
           let added = false;
           current.forEach((id) => {
             if (!seen.has(id)) added = true;
@@ -102,7 +103,7 @@ window.__ModuleLoader__.load({
             audio = null;
           }
         };
-      }, 'approval-sound: pending-approval watcher');
+      }, 'approval-sound: pending-interaction watcher');
     }
 
     return { inject: ['uiSession'], apply };
