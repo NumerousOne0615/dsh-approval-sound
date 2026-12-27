@@ -1,6 +1,6 @@
 {
   "name": "dsh-approval-sound",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Play a short chime whenever DeepSeek Harness asks you to approve, choose, or answer.",
   "author": "NumerousOne0615",
   "keywords": [

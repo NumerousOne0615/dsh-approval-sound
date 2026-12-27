@@ -17,7 +17,7 @@ window.__ModuleLoader__.load({
 
     function unlockAudio() {
       const context = getAudio();
-      if (context === null || context.state !== 'suspended') return;
+      if (context === null || context.state === 'running') return;
       context.resume().catch(() => {});
     }
 
@@ -38,16 +38,19 @@ window.__ModuleLoader__.load({
     function chime() {
       const context = getAudio();
       if (context === null) return;
-      const start = () => {
-        const at = context.currentTime + 0.02;
-        playNote(context, 880, at, 0.18, 0.2);
-        playNote(context, 1318.51, at + 0.12, 0.32, 0.16);
+      const play = () => {
+        if (audio !== context || context.state !== 'running') return;
+        try {
+          const at = context.currentTime + 0.02;
+          playNote(context, 880, at, 0.18, 0.2);
+          playNote(context, 1318.51, at + 0.12, 0.32, 0.16);
+        } catch {}
       };
-      if (context.state === 'suspended') {
-        context.resume().then(start, () => {});
+      if (context.state !== 'running') {
+        context.resume().then(play).catch(() => {});
         return;
       }
-      start();
+      play();
     }
 
     function apply(ctx) {
@@ -56,12 +59,14 @@ window.__ModuleLoader__.load({
         const seen = new Set();
 
         // Every pending interaction awaits the user: approvals, questions, plan reviews, and later kinds.
+        // The user-questions domain also publishes read-only reviews of settled questions through the
+        // same registry; those carry the card's settled answers and are not new requests.
         function pendingIds(snapshot) {
           const ids = new Set();
           snapshot.forEach((item, sessionId) => {
-            if (item !== null && typeof item === 'object') {
-              ids.add(String(sessionId) + ':' + String(item.kind) + ':' + String(item.key));
-            }
+            if (item === null || typeof item !== 'object') return;
+            if ((item.kind === 'question' || item.kind === 'plan-review') && item.review !== undefined) return;
+            ids.add(JSON.stringify([String(sessionId), String(item.kind), String(item.key)]));
           });
           return ids;
         }
@@ -71,8 +76,10 @@ window.__ModuleLoader__.load({
             seen.delete(id);
             seen.add(id);
           });
+          const active = new Set(ids);
           while (seen.size > 100) {
             const oldest = seen.values().next().value;
+            if (active.has(oldest)) break;
             seen.delete(oldest);
           }
         }

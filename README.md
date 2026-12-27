@@ -10,6 +10,7 @@ Repository: <https://github.com/NumerousOne0615/dsh-approval-sound>
 
 - Plays a chime when a new pending interaction appears: tool approvals, user questions, and other interactions that need your answer.
 - The same pending interaction does not chime again.
+- Opening the read-only review of a past question does not chime.
 - Audio is synthesized with Web Audio; no audio files and no network requests are used.
 - After a page reload, click or type once so the browser allows audio playback.
 - Interaction UI, session content, and tool execution are untouched.
@@ -20,18 +21,12 @@ Repository: <https://github.com/NumerousOne0615/dsh-approval-sound>
 
 1. Open **Plugins** (**插件**).
 2. Choose **Add plugin** (**添加插件**).
-3. Enter `dsh-approval-sound` (npm) or `github:NumerousOne0615/dsh-approval-sound` (GitHub).
+3. Enter `github:NumerousOne0615/dsh-approval-sound`.
 4. Install it, then enable it.
 
 ### CLI
 
-From npm:
-
-```sh
-dsh plugin --profile web add dsh-approval-sound
-```
-
-From GitHub:
+The package is not yet published to npm; install from GitHub:
 
 ```sh
 dsh plugin --profile web add github:NumerousOne0615/dsh-approval-sound
@@ -41,7 +36,7 @@ Replace `web` with the profile you launch.
 
 ## 安装
 
-在 **插件** 页选择 **添加插件**，输入 `dsh-approval-sound` 或 `github:NumerousOne0615/dsh-approval-sound`，安装后启用。命令行可运行：
+在 **插件** 页选择 **添加插件**，输入 `github:NumerousOne0615/dsh-approval-sound`，安装后启用。命令行可运行：
 
 ```sh
 dsh plugin --profile web add github:NumerousOne0615/dsh-approval-sound
